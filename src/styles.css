@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+:root {
+  --bg-0: #071321;
+  --bg-1: #0f2438;
+  --surface: rgba(8, 26, 42, 0.72);
+  --surface-soft: rgba(13, 38, 59, 0.58);
+  --line: rgba(151, 187, 210, 0.22);
+  --text: #e9f1f9;
+  --muted: #9db1c1;
+  --accent-warm: #fab84c;
+  --accent-cool: #50d4ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 10% 10%, rgba(250, 184, 76, 0.17), transparent 35%),
+    radial-gradient(circle at 88% 20%, rgba(80, 212, 255, 0.16), transparent 36%),
+    linear-gradient(140deg, var(--bg-0), var(--bg-1));
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-display {
+  font-family: 'Chakra Petch', 'IBM Plex Sans', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.heat-page {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.glass-panel {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 28px 42px rgba(5, 12, 24, 0.26);
+}
+
+.reveal-animation {
+  animation: rise-in 0.6s ease-out both;
+}
+
+.risk-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.2rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.risk-extreme {
+  border-color: rgba(255, 124, 67, 0.5);
+  background: rgba(255, 124, 67, 0.2);
+  color: #ffd7c6;
+}
+
+.risk-high {
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.18);
+  color: #ffe2ab;
+}
+
+.risk-elevated {
+  border-color: rgba(234, 179, 8, 0.45);
+  background: rgba(234, 179, 8, 0.15);
+  color: #fef3c7;
+}
+
+.risk-guarded {
+  border-color: rgba(34, 211, 238, 0.38);
+  background: rgba(34, 211, 238, 0.14);
+  color: #c8f4ff;
+}
+
+.markdown-content {
+  color: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4 {
+  margin: 0.95rem 0 0.45rem;
+  font-family: 'Chakra Petch', 'IBM Plex Sans', sans-serif;
+  letter-spacing: 0.02em;
+  line-height: 1.28;
+}
+
+.markdown-content h1 {
+  font-size: 1.35rem;
+}
+
+.markdown-content h2 {
+  font-size: 1.18rem;
+}
+
+.markdown-content h3 {
+  font-size: 1.05rem;
+}
+
+.markdown-content p {
+  margin: 0.5rem 0;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+  margin: 0.55rem 0 0.7rem 1.2rem;
+  padding: 0;
+}
+
+.markdown-content li {
+  margin: 0.23rem 0;
+}
+
+.markdown-content code {
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 0.1rem 0.32rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82em;
+}
+
+.markdown-content pre {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: rgba(0, 0, 0, 0.26);
+  padding: 0.7rem 0.8rem;
+}
+
+.markdown-content pre code {
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+
+.markdown-content blockquote {
+  margin: 0.65rem 0;
+  border-left: 3px solid var(--accent-cool);
+  background: rgba(80, 212, 255, 0.08);
+  padding: 0.4rem 0.65rem;
+  color: var(--muted);
+}
+
+.markdown-content hr {
+  margin: 0.9rem 0;
+  border: none;
+  border-top: 1px solid var(--line);
+}
+
+.markdown-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.7rem 0;
+}
+
+.markdown-content th,
+.markdown-content td {
+  border: 1px solid var(--line);
+  padding: 0.35rem 0.5rem;
+  text-align: left;
+}
+
+.markdown-content th {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
